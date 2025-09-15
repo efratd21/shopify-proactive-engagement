@@ -1,0 +1,43 @@
+<!-- Shopify Proactive Engagement System -->
+<!-- 
+INSTALLATION STEPS:
+1. Upload 'shopify-engagement-tracker.js' to your theme's assets folder
+2. Add this code block to your theme.liquid file, just before the closing </head> tag
+3. Update the apiEndpoint URL below to point to your backend service
+-->
+
+<script>
+  // Configuration for engagement system
+  window.engagementConfig = {
+    // REPLACE with your actual backend URL
+    apiEndpoint: 'http://localhost:3000/api/track', // For local testing
+    // apiEndpoint: 'https://your-backend-app.herokuapp.com/api/track', // For production
+    
+    debug: true, // Set to false for production
+    sessionKey: 'shopify_engagement_session',
+    
+    // Shopify-specific data (auto-populated by Liquid)
+    shopData: {
+      name: {{ shop.name | json }},
+      domain: {{ shop.domain | json }},
+      currency: {{ shop.currency | json }}
+    },
+    
+    // Customer data (auto-populated by Liquid)
+    customerData: {
+      id: {{ customer.id | json }},
+      email: {{ customer.email | json }},
+      firstName: {{ customer.first_name | json }}
+    },
+    
+    // Page data (auto-populated by Liquid)
+    pageData: {
+      type: '{{ request.page_type }}',
+      handle: '{{ page.handle | default: product.handle | default: collection.handle }}',
+      url: '{{ canonical_url }}'
+    }
+  };
+</script>
+
+<!-- Load the engagement tracker from Shopify assets folder -->
+<script src="{{ 'shopify-engagement-tracker.js' | asset_url }}" defer></script>
